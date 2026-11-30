@@ -9,14 +9,15 @@
 
 ## 🌟 特性
 
-- **高性能内核**: 由 `sing-box`（1.14.3）强力驱动，提供极致的性能和稳定性。
+- **高性能内核**: 由 `sing-box`（1.14.4）强力驱动，提供极致的性能和稳定性。
 - **自研核心插件**: 采用自研的 [flutter_sing_box](https://github.com/clash-sing/flutter_sing_box) 插件，实现 Flutter 与 sing-box 内核的高效通信。
-- **订阅兼容**: 支持 sing-box、Clash、V2Ray 订阅的导入与转换。
+- **订阅兼容**: 支持 sing-box、Clash、V2Ray 订阅的导入与转换，并支持按订阅的更新周期自动更新、连接前订阅新鲜度检查、按订阅覆盖 User-Agent / 测试 URL / 证书校验，以及「全局 + 本订阅」两层附加规则。
 - **Android TV 适配（Beta）**: 手机与 Android TV 共用同一 APK，运行时自动识别设备形态切换 TV 界面，支持遥控器 D-pad 操作与局域网 Web 导入订阅（扫码或链接推送）；TV 界面当前为预览版，持续完善中。
-- **桌面体验**: Windows 端支持系统托盘常驻、开机自启与系统代理管理；单一安装包同时支持 amd64 与 arm64 设备（arm64 上内核与系统服务原生运行）。
-- **现代 UI**: 采用 Flutter 开发，提供流畅、美观且支持响应式的用户界面。
-- **状态管理**: 使用 Riverpod 3.0 进行响应式状态管理。
-- **快速持久化**: 基于 MMKV 提供毫秒级的数据存取。
+- **Android 17 适配**: Android 17 及以上隧道改用 gvisor 协议栈，避免连接后 TCP 超时导致网页打不开；新增「本地网络」权限运行时申请，授权后可正常访问路由器、NAS 等局域网设备。
+- **桌面体验**: Windows 端提供桌面专属布局——侧栏导航、实时网速曲线、托盘内连接 / 断开与出站模式切换、键盘快捷键、节点与日志搜索、右键复制；并支持系统托盘常驻、开机自启与系统代理管理。单一安装包同时支持 amd64 与 arm64 设备（arm64 上内核与系统服务原生运行）。
+- **现代 UI**: 手机端与 Windows 桌面端界面全面重做——手机端为一屏控制台 + 全局电源键，Windows 端为侧栏布局 + 实时网速曲线；采用 Flutter 开发，支持响应式布局、Material 3、深色模式与动态色彩。
+- **状态管理**: 使用 flutter_bloc + get_it 进行可预测、可测试的状态管理。
+- **持久化存储**: 订阅、按订阅设置与附加规则使用 SQLite（drift）存储，偏好设置继续使用 MMKV 提供毫秒级存取。
 
 ## 📱 平台支持
 
@@ -35,9 +36,9 @@ Android（含 Android TV）与 Windows 端均已支持 sing-box、Clash、V2Ray 
 
 ## 🚀 下载安装
 
-您可以前往 [Releases 页面](https://github.com/clash-sing/clash_sing_app/releases) 下载最新的安装包。
+您可以前往 [Releases 页面](https://github.com/clash-sing/clash-sing/releases) 下载最新的安装包。
 
-- **Android**（各架构安装包均同时适配手机与 Android TV，TV 设备上启动后自动进入 TV 界面；TV 界面当前为 Beta 预览版）:
+- **Android**（Android 8.0+；各架构安装包均同时适配手机与 Android TV，TV 设备上启动后自动进入 TV 界面；TV 界面当前为 Beta 预览版）:
   - `universal`: 包含 64 位架构（arm64/x86_64），体积较大，适合绝大多数现代设备。
   - `arm64-v8a`: 推荐版本，适用于现代绝大多数 64 位安卓手机。
   - `armeabi-v7a`: 适用于旧款 32 位安卓设备及电视盒子。
@@ -48,8 +49,8 @@ Android（含 Android TV）与 Windows 端均已支持 sing-box、Clash、V2Ray 
 ## 🛠️ 架构概览
 
 - **Core**: 集成 [flutter_sing_box](https://github.com/clash-sing/flutter_sing_box) 插件进行内核通信。
-- **Logic**: 使用 `Riverpod` 处理业务逻辑与状态订阅。
-- **Data**: 使用 `MMKV` 存储用户设置和配置文件。
+- **Logic**: 使用 `flutter_bloc` + `get_it` 处理业务逻辑与状态订阅。
+- **Data**: 使用 SQLite（`drift`）存储订阅、按订阅设置与附加规则；`MMKV` 存储偏好设置；配置文件保存在文件系统。
 - **Theme**: 完善的 Material 3 主题支持，包括深色模式和动态色彩适配。
 
 ## 🤝 贡献
